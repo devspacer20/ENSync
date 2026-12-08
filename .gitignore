@@ -1,18 +1,11 @@
-# Build output
-build/
+# Dependencies and build output
+node_modules/
+dist/
 out/
-cmake-build-*/
-CMakeFiles/
-CMakeCache.txt
-CTestTestfile.cmake
-*.o
-*.a
-*.so
-*.exe
-compile_commands.json
 
 # Local configuration and runtime data
 config/ensync.conf
+.env
 *.db
 *.sqlite
 *.sqlite3
@@ -30,6 +23,3 @@ Thumbs.db
 
 # Test and coverage artifacts
 coverage/
-*.gcov
-*.gcda
-*.gcno

@@ -18,7 +18,7 @@ flowchart LR
 
 | Layer | Directory | Responsibility |
 | --- | --- | --- |
-| Common | `include/common`, `src/...` | Shared types, constants and errors (planned) |
+| Common | `src/common` | Shared types, constants and errors (planned) |
 | Controller | `include/controller`, `src/controller` | Rooms, playlists, commands |
 | Client | `include/client`, `src/client` | Connected client state, roles, succession |
 | Network | `include/network`, `src/network` | Server, sockets, wire protocol |

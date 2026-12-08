@@ -11,11 +11,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
 
       - name: Build
-        run: cmake --build build --parallel
+        run: npm run build
 
       - name: Test
-        run: ctest --test-dir build --output-on-failure
+        run: npm test

@@ -9,5 +9,5 @@ services:
       - "8080:8080"
     volumes:
       - ./config:/app/config:ro
-    command: ["/app/build/ensync"]
+    command: ["node", "src/main.js"]
     restart: unless-stopped

@@ -4,7 +4,7 @@
 
 ENSync is a group music-listening project: one device hosts a room, friends join with a code, and all phones play the same song at the same moment. A forward-only session clock, scheduled "start at T", drift correction and a per-device delay setting keep the group together without trusting the phone's system clock.
 
-**Status: repository scaffold.** Folders, files and documentation are in place; implementation is pending.
+**Status: repository scaffold.** Folders, files and documentation are in place in JavaScript (Node.js); implementation is pending.
 
 ## Repository layout
 
@@ -27,17 +27,9 @@ ENSync/
 │   ├── CONTRIBUTING.md
 │   ├── MEETINGS.md
 │   └── ROADMAP.md
-├── include/
-│   ├── common/     types.h, constants.h, error.h
-│   ├── controller/ controller.h, playlist.h, command.h
-│   ├── client/     client.h, client_manager.h
-│   ├── network/    server.h, client_socket.h, protocol.h
-│   ├── audio/      audio_engine.h, audio_buffer.h
-│   ├── sync/       clock.h, synchronizer.h
-│   └── dsa/        queue.h, circular_buffer.h, min_heap.h, linked_list.h, hash_table.h
 ├── src/
-│   ├── main.c
-│   └── (controller/, client/, network/, audio/, sync/, dsa/)
+│   ├── main.js
+│   └── (common/, controller/, client/, network/, audio/, sync/, dsa/)
 ├── tests/
 ├── config/
 │   └── ensync.conf.example
@@ -48,7 +40,9 @@ ENSync/
 │   └── Dockerfile
 ├── .gitignore
 ├── .dockerignore
-├── CMakeLists.txt
+├── .nvmrc
+├── package.json
+├── package-lock.json
 ├── compose.yaml
 ├── Makefile
 ├── LICENSE
@@ -57,11 +51,17 @@ ENSync/
 
 ## Quick start (once implementation lands)
 
+Requires Node.js >= 20 (see `.nvmrc`).
+
 ```sh
+npm install
+npm start
+# or
 ./scripts/build.sh
 ./scripts/test.sh
 # or
-cmake -S . -B build && cmake --build build && ctest --test-dir build
+make build
+make test
 ```
 
 Copy `config/ensync.conf.example` to `config/ensync.conf` and adjust as needed.

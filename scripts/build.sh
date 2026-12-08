@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BUILD_DIR="${BUILD_DIR:-build}"
-CMAKE="${CMAKE:-cmake}"
-
-"$CMAKE" -S . -B "$BUILD_DIR"
-"$CMAKE" --build "$BUILD_DIR" --parallel "$(( $(nproc) + 1 ))"
+# JavaScript needs no compile step; "build" installs dependencies
+# (none yet) and syntax-checks the entry point.
+npm install
+npm run build

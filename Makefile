@@ -1,22 +1,21 @@
-CMAKE ?= cmake
-BUILDDIR ?= build
+NPM ?= npm
 
 .PHONY: all build test clean format help
 
 all: build
 
 build:
-	$(CMAKE) -S . -B $(BUILDDIR)
-	$(CMAKE) --build $(BUILDDIR) --parallel
+	$(NPM) install
+	$(NPM) run build
 
-test: build
-	ctest --test-dir $(BUILDDIR) --output-on-failure
+test:
+	$(NPM) test
 
 clean:
-	rm -rf $(BUILDDIR)
+	rm -rf node_modules
 
 format:
-	@echo "TODO: run clang-format over include/, src/ and tests/"
+	@echo "TODO: run a JavaScript formatter (e.g. Prettier) over src/ and tests/"
 
 help:
 	@echo "Targets: all, build, test, clean, format"

@@ -4,7 +4,7 @@
 
 1. Fork or clone the repository.
 2. Create a branch: `feature/<short-name>`, `fix/<short-name>` or `docs/<short-name>`.
-3. Build with `./scripts/build.sh` and run tests with `./scripts/test.sh`.
+3. Build with `./scripts/build.sh` and run tests with `./scripts/test.sh` (requires Node.js >= 20; see `.nvmrc`).
 4. Open a pull request using the template and request a review.
 
 ## Commit messages

@@ -1,23 +1,20 @@
-FROM ubuntu:24.04 AS build
-
-ENV DEBIAN_FRONTEND=noninteractive
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends build-essential cmake && \
-    rm -rf /var/lib/apt/lists/*
+FROM node:22-alpine AS deps
 
 WORKDIR /app
-COPY CMakeLists.txt Makefile ./
-COPY include/ include/
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+FROM node:22-alpine AS runtime
+
+ENV NODE_ENV=production
+
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY package.json ./
 COPY src/ src/
-COPY tests/ tests/
+COPY config/ config/
 
-RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && \
-    cmake --build build --parallel
-
-FROM ubuntu:24.04 AS runtime
-
-COPY --from=build /app/build/ensync /app/build/ensync
-COPY --from=build /app/config /app/config
+USER node
 
 EXPOSE 8080
-ENTRYPOINT ["/app/build/ensync"]
+ENTRYPOINT ["node", "src/main.js"]

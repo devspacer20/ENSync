@@ -1,8 +1,7 @@
 .git
 .github
 .gitignore
-build
-cmake-build-*
+node_modules
 docs
 tests
 config/ensync.conf
@@ -10,6 +9,4 @@ config/ensync.conf
 *.sqlite
 *.sqlite3
 *.log
-*.o
-*.a
 .DS_Store

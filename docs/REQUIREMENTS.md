@@ -22,7 +22,7 @@
 
 ## Environment
 
-- Server: Node.js with WebSockets (proposal) / C core scaffolding in this repository.
+- Server: Node.js with WebSockets (JavaScript, ES modules).
 - Client: Web app using Web Audio API.
 - Clock: `AudioContext.currentTime` and `performance.now()`; `SystemClock.elapsedRealtime()` on Android.
 - Storage: SQLite or JSON file.
